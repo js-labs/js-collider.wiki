@@ -3,6 +3,7 @@ The main tasks of the network applications usually are:
 * read data from socket
 * process data
 * send data (optionally)
+
 One feature of the Java is that socket operation is quite expensive from the performance point of view. It would be nice if we could scale these operations, and the *JS-Collider* framework is such attempt. Even one TCP/IP session is scaled up to 3 threads: one thread reads socket channel, anonther thread process data, one more thread writes socket channel.
 
 Here is a execution flow of the common network applications approach:

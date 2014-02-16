@@ -1,26 +1,24 @@
 Last few years CPU development trend is to increase number of cores, but not the performance of a single core. Applications requiring good performance can not rely on the efficient code only, they should be scalable.
 The main tasks of the network applications usually are:
-- read data from socket
-- process data
-- send data (optionally)
+* read data from socket
+* process data
+* send data (optionally)
 One feature of the Java is that socket operation is quite expensive from the performance point of view. It would be nice if we could scale these operations, and the *JS-Collider* framework is such attempt. Even one TCP/IP session is scaled up to 3 threads: one thread reads socket channel, anonther thread process data, one more thread writes socket channel.
 
-Here is a data flow of the common network applications approach:
+Here is a execution flow of the common network applications approach:
 
-   working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
------------------| wait socket |-->| read socket |-->| process data |-->| wait socket |-->| read socket |-->
-                 +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
+    working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
+    -----------------| wait socket |-->| read socket |-->| process data |-->| wait socket |-->| read socket |-->
+                     +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
 
 and JS-Collider:
 
+    working thread 1 +-------------+   +-------------+    +--------------+    +-------------------+
+    -----------------| wait socket |-->| read socket |-+->| process data |-+->| process next data |---->
+                     +-------------+   +-------------+ |  +--------------+ |  +-------------------+
+                                                       |                   |
+    working thread 2                                   |  +-------------+  |
+    ---------------------------------------------------+->| read socket |--+--------------------------->
+                                                          +-------------+
 
-working thread 1 +-------------+   +-------------+    +--------------+    +-------------------+
------------------| wait socket |-->| read socket |-+->| process data |-+->| process next data |---->
-                 +-------------+   +-------------+ |  +--------------+ |  +-------------------+
-                                                   |                   |
-working thread 2                                   |  +-------------+  |
----------------------------------------------------+->| read socket |--+--------------------------->
-                                                      +-------------+
-
-
-Usually it does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation.
+It gives an opportunity to the data processord start handling next received data block as soon as it finished with a prevous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specually tuned executor having better latency, throughput and without any object allocation.

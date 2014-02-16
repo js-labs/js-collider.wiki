@@ -1,5 +1,5 @@
           JS-Collider
-   
+             <----
             +-----+
       /-----|     |-----\        +---+ 
      /      |     |      <=======|A/C| Session emitters

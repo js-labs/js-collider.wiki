@@ -7,11 +7,14 @@ One feature of the Java is that socket operation is quite expensive from the per
 
 Here is a data flow of the common network applications approach:
 
+
 working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
 -----------------| wait socket |-->| read socket |-->| process data |-->| wait socket |-->| read socket |-->
                  +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
 
+
 and JS-Collider:
+
 
 working thread 1 +-------------+   +-------------+    +--------------+    +-------------------+
 -----------------| wait socket |-->| read socket |-+->| process data |-+->| process next data |---->
@@ -21,5 +24,5 @@ working thread 2                                   |  +-------------+  |
 ---------------------------------------------------+->| read socket |--+--------------------------->
                                                       +-------------+
 
-There is nothing new actually, but usually it does not work well because of threads synchronization.
-The main distinction of JS-Collider framework is that it widely use atomic operations and lock free containers allowing 
+
+Usually it does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation.

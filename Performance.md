@@ -9,9 +9,9 @@ Here is a data flow of the common network applications approach:
 
 
 
-working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
------------------| wait socket |-->| read socket |-->| process data |-->| wait socket |-->| read socket |-->
-                 +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
+`working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+`
+`-----------------| wait socket |-->| read socket |-->| process data |-->| wait socket |-->| read socket |-->`
+                 `+-------------+   +-------------+   +--------------+   +-------------+   +-------------+`
 
 
 

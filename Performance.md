@@ -8,9 +8,9 @@ One feature of the Java is that socket operation is quite expensive from the per
 
 Here is a execution flow of the common network applications approach:
 
-    working thread   +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
-    -----------------| wait socket |-->| read socket |-->| process data |-->| read socket |-->| process data |
-                     +-------------+   +-------------+   +--------------+   +-------------+   +-------------+
+    working thread   +-------------+   +-------------+   +--------------+   +-------------+   +--------------+
+    -----------------| wait socket |-->| read socket |-->| process data |-->| read socket |-->| process data |--->
+                     +-------------+   +-------------+   +--------------+   +-------------+   +--------------+
 
 and JS-Collider:
 
@@ -19,7 +19,7 @@ and JS-Collider:
                      +-------------+   +-------------+ | +--------------+ | +--------------+
                                                        |                  |
     working thread 2                                   |  +-------------+ |
-    ---------------------------------------------------+->| read socket |-+--------------------------->
+    ---------------------------------------------------+->| read socket |-+--------------------->
                                                           +-------------+
 
-It gives an opportunity to the data processord start handling next received data block as soon as it finished with a prevous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specually tuned executor having better latency, throughput and without any object allocation comparing to the JSR-166 executor implementation.
+It gives an opportunity to the data processor start handling next received data block as soon as it finished with a prevous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specually tuned executor having better latency, throughput and without any object allocation comparing to the JSR-166 executor implementation.

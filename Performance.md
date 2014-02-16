@@ -1,4 +1,4 @@
-Last few years CPU development trend is to increase number of cores, but not the performance of a single core. Applications requiring good performance can not rely on the efficient code only, they should be scalable.
+Last few years CPU development trend is to increase number of cores, but not the performance of a single core. Applications requiring good performance can not rely on the efficient code only, the code should be scalable.
 The main tasks of the network applications usually are:
 * read data from socket
 * process data

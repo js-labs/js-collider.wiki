@@ -26,6 +26,7 @@ Creating and running the Collider instance looks like:
     }
 
 Collider.run() method will not return until Collider.stop() method call.
+Let's add some more.
 
 ### Accepting income connections
 In a case if application needs to accept income TCP/IP connections it should use Acceptor derived class which is used a set of configuration properties and as a factory for the session listeners. First of all we will need to implement a Session.Listener interface:

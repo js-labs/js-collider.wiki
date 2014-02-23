@@ -51,8 +51,10 @@ In a case if application needs to accept income TCP/IP connections it should use
         }
     }
 
-That it.
-The important thing is that ByteBuffer argument of the onDataReceived() method is valid only during the call. User should not retain it. The position in the ByteBuffer can be greater than 0, but still the data in a [position, limit] range is data to be handled. Session listener can not live on it's own.
+That's it.
+The important thing is that ByteBuffer argument of the onDataReceived() method is valid only during the call. User should not retain it. The position in the ByteBuffer can be greater than 0, but still the data in a [position, limit] range is data to be handled.
+
+Session listener class can not live on it's own. We need some code to instantiate listener object. Acceptor class acts as a set of properties for the related sessions and as a factory for session listeners.
 
     class ServerAcceptor extends Acceptor
     {
@@ -62,7 +64,7 @@ The important thing is that ByteBuffer argument of the onDataReceived() method i
         }
     }
 
-Now we have an acceptor object.
+Let's start an acceptor:
 
     public class ColliderApplication
     {

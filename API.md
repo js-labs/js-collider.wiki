@@ -29,7 +29,7 @@ Collider.run() method will not return until Collider.stop() method call.
 Let's add some more.
 
 ### Accepting income connections
-In a case if application needs to accept income TCP/IP connections it should use Acceptor derived class which is used a set of configuration properties and as a factory for the session listeners. First of all we will need to implement a Session.Listener interface:
+In a case if application needs to accept income TCP/IP connections it should use Acceptor derived class which is used a set of configuration properties and as a factory for the session listeners. First of all we will need to implement a Session.Listener interface which will handle session events:
 
     class ServerListener extends Session.Listener
     {
@@ -43,6 +43,16 @@ In a case if application needs to accept income TCP/IP connections it should use
 
         public void onDataReceived( ByteBuffer data )
         {
+            /* Let's just send the received data back.
+             * Session.sendData() method is asynchronous, so we have to make a copy.
+             * Yes, zero-copy is not a feature of the JS-Collider, but how many
+             * applications needs to send copy of the received data to some other?
+             */
+             final int bytesReceived = data.remaining();
+             final ByteBuffer byteBuffer = ByteBuffer.allocateDirect( bytesReceived );
+             byteBuffer.put( data );
+             byteBuffer.flip();
+             session.sendData( byteBuffer );
         }
 
         public void onConnectionClosed()

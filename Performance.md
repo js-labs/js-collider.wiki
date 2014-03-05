@@ -31,5 +31,5 @@ Let's check performance of the JS-Collider framework with probably most popular 
 
 ### Echo throughput
 Client connects to the server and sends 100000 messages (500 bytes length) in a batch, receiving messages back in the same time. Server replies message my message back to the client.
-
+![](https://raw.github.com/js-labs/wiki/master/js-collider/images/echo_throughput.png)
 

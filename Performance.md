@@ -22,4 +22,14 @@ and JS-Collider:
     ---------------------------------------------------+->| read socket |-+--------------------->
                                                           +-------------+
 
-It gives an opportunity to the data processor start handling next received data block as soon as it finished with a prevous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specually tuned executor having better latency, throughput and without any object allocation comparing to the JSR-166 executor implementation.
+It gives an opportunity to the data processor start handling next received data block as soon as it finished with a previous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specually tuned executor having better latency, throughput and without any object allocation comparing to the JSR-166 executor implementation.
+
+Let's check performance of the JS-Collider framework with probably most popular open source Java network framework (guess it :). Hardware configuration:
+- Intel Core i7 920, 2.6 Ghz, 4 cores, hyperthreading
+- 6Gb memory
+- Windows 7
+
+### Echo throughput
+Client connects to the server and sends 100000 messages (500 bytes length) in a batch, receiving messages back in the same time. Server replies message my message back to the client.
+
+

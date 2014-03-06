@@ -54,7 +54,6 @@ Running Framework A test with 16 sessions gives the following:
     # Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
     #
     # An error report file with more information is saved as:
-    # d:\Sergant\js-collider\hs_err_pid24264.log
     #
     # If you would like to submit a bug report, please visit:
     #   http://bugreport.sun.com/bugreport/crash.jsp

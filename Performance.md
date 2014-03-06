@@ -37,4 +37,24 @@ Client connects to the server and sends 100000 messages (500 bytes length) in a 
 Test pattern is typical for applications like multiplayer game server. Each message received from client entails message to all connected clients, each client sends 100000 messages (500 bytes length) and receives back 100000*(number of clients) messages. Tested with a different numbers of concurrently running sessions.
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/broadcast_throughput.png)
 
-There is no result for Framework A with 16 sessions, got the following:
+Running Framework A with 16 sessions gives the following:
+    #
+    [thread 17772 also had an error]
+    [thread 27828 also had an error]
+    # A fatal error has been detected by the Java Runtime Environment:
+    #
+    #  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x000000000241f94c, pid=24264, tid=21816
+    #
+    # JRE version: 7.0_21-b11
+    # Java VM: Java HotSpot(TM) 64-Bit Server VM (23.21-b01 mixed mode wndows-amd64 compressed oops)
+    # Problematic frame:
+    # J  sun.nio.ch.IOUtil.write(Ljava/io/FileDescriptor;[Ljava/nio/Byteuffer;IILsun/nio/ch/NativeDispatcher;)J
+    #
+    # Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+    #
+    # An error report file with more information is saved as:
+    # d:\Sergant\js-collider\hs_err_pid24264.log
+    #
+    # If you would like to submit a bug report, please visit:
+    #   http://bugreport.sun.com/bugreport/crash.jsp
+    #

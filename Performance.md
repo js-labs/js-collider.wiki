@@ -35,6 +35,7 @@ Client connects to the server and sends 100000 messages (500 bytes length) in a 
 
 ### Broadcast throughput
 Test pattern is typical for applications like multiplayer game server. Each message received from client entails message to all connected clients, each client sends 100000 messages (500 bytes length) and receives back 100000*(NUMBER_OF_CLIENTS) messages. Test work time is measured from the very first message sent by clients till the last message received by last client. Tested with a different numbers of concurrently running sessions.
+
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/broadcast_throughput.png)
 
 Running Framework A test with 16 sessions gives the following:

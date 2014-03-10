@@ -8,9 +8,9 @@ One feature of the Java is that socket operation is quite expensive from the per
 
 Here is a execution flow of the common network applications approach:
 
-    working thread   +-------------+   +-------------+   +--------------+   +-------------+   +--------------+
-    -----------------| wait socket |-->| read socket |-->| process data |-->| read socket |-->| process data |--->
-                     +-------------+   +-------------+   +--------------+   +-------------+   +--------------+
+    working thread   +-------------+   +-------------+   +--------------+   +--------------+   +--------------+
+    -----------------| wait socket |-->| read socket |-->| process data |-->| read socket  |-->| process data |--->
+                     +-------------+   +-------------+   +--------------+   +--------------+   +--------------+
 
 and JS-Collider:
 

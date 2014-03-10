@@ -30,7 +30,7 @@ Compare performance of the JS-Collider framework with probably most popular open
 - Windows 7
 
 ### Echo throughput
-Client connects to the server and sends 100000 messages (500 bytes length) in a batch, receiving messages in the same time. Server replies message my message back to the client. Client measure time from the first sent message till the last received message (time in seconds). Tested with a different number of concurrently running sessions.
+Client connects to the server and sends 100000 messages (500 bytes length) in a batch, receiving messages in the same time. Server replies message by message back to the client. Client measure time from the first sent message till the last received message (time in seconds). Tested with a different number of concurrently running sessions.
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/echo_throughput.png)
 
 ### Broadcast throughput

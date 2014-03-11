@@ -1,1 +1,0 @@
-Everybody knows shared memory IPC is fast, and JS-Collider framework gives an opportunity to use it almost transparently for the whole application. Only session handshake should be slightly tuned.

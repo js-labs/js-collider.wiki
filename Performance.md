@@ -38,7 +38,7 @@ Test pattern is typical for applications like multiplayer game server. Each mess
 
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/broadcast_throughput.png)
 
-Running Framework A test with 16 sessions gives the following:
+Running Netty test with 16 sessions gives the following:
 
     #
     [thread 17772 also had an error]

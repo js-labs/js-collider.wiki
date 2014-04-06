@@ -24,7 +24,7 @@ and JS-Collider:
 
 It gives an opportunity to the data processor start handling next received data block as soon as it finished with a previous one, without spending a time reading socket, but usually does not work well because of threads synchronization. The main distinction of JS-Collider framework is that it widely use atomic states and especially designed lock free containers reducing the synchronization price to the atomic CAS operation. Also there is a specially tuned executor having better latency, throughput and without any object allocation comparing to the JSR-166 executor implementation.
 
-Compare performance of the JS-Collider framework with probably most popular open source Java network framework (Netty 4.0.11) on the following hardware:
+Compare performance of the JS-Collider framework with probably most popular open source Java network framework (guess it :) on the following hardware:
 - Intel Core i7 920 2.6 Ghz, 4 cores, HT (8 logical processors)
 - 6Gb memory
 - Windows 7

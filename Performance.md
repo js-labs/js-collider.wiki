@@ -38,7 +38,7 @@ Test pattern is typical for applications like multiplayer game server. Each mess
 
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/broadcast_throughput.png)
 
-Running Netty test with 16 sessions gives the following:
+Running another framework test with 16 sessions gives the following:
 
     #
     [thread 17772 also had an error]
@@ -59,3 +59,8 @@ Running Netty test with 16 sessions gives the following:
     # If you would like to submit a bug report, please visit:
     #   http://bugreport.sun.com/bugreport/crash.jsp
     #
+
+### Anything else?
+Core of any messaging framework is communication. Let's try to compare performance with a really fast messaging framework: ZeroMQ (4.0.4). It has a limited set of hardcoded usage patterns, we are going to compare PUB-SUB pattern running a test with one publisher and different number of subscribers. ZeroMQ test is implemented in C++, optimized build. Test send 100000 messages 100 bytes length each, work time is measured from the moment when the publisher send the first message till the moment when last subscriber receives last message.
+
+![](https://raw.github.com/js-labs/wiki/master/js-collider/images/zmq.png)

@@ -65,4 +65,5 @@ Core of any messaging framework is communication. Let's try to compare performan
 
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/zmq.png)
 
-Wow! Java works not worse than C++ code. Collider implementation required a bit more coding than ZeroMQ because it has asynchronous nature and it's API works with a raw data.
+Wow! Java works not worse than C++ code.
+Collider implementation required a bit more coding than ZeroMQ because it has asynchronous nature and it's API works with a raw data.

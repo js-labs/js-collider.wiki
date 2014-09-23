@@ -8,4 +8,4 @@ Here is a session throughput comparison for the TCP/IP session and session accel
 
 ![](https://raw.github.com/js-labs/wiki/master/js-collider/images/shmem_throughput.png)
 
-More than 2 times better, not bad. Complete example available at tests/src/org/jsl/tests/shmem_throughput
+More than 2 times better, not bad. Complete example available at [shmem_throughput](https://github.com/js-labs/js-collider/tree/master/tests/src/org/jsl/tests/shmem_throughput)

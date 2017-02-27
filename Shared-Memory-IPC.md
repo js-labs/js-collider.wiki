@@ -1,4 +1,4 @@
-Everybody knows shared memory IPC is fast, JS-Collider framework gives an opportunity to use it almost transparently for localhost connections. Application needs to perform following steps:
+Everyone knows shared memory IPC is fast, JS-Collider framework gives an opportunity to use it almost transparently for localhost connections. Application needs to perform following steps:
 
 * establish TCP/IP connection
 * client side should create a shared memory session descriptor and transmit it to the server by TCP/IP
